@@ -17,16 +17,24 @@ const appleString = (s: string) =>
 
 /**
  * The environment a long-lived server gets: without the runner's own
- * NODE_OPTIONS (its TypeScript loader, which broke Metro's config loading)
- * and without per-run E2E_ settings, which would otherwise apply to every
- * run the server outlives. `keep` names E2E_ keys it still needs.
+ * NODE_OPTIONS (its TypeScript loader, which broke Metro's config loading),
+ * without the NODE_ENV=test WebdriverIO sets when there is none (Metro in
+ * React Native 0.88 refuses to start under it: its dev middleware takes it
+ * for a unit test), and without per-run E2E_ settings, which would otherwise
+ * apply to every run the server outlives. `keep` names E2E_ keys it still
+ * needs.
  */
-export function serverEnv(keep: string[] = []) {
+export function serverEnv(
+  keep: string[] = [],
+  env: NodeJS.ProcessEnv = process.env,
+) {
   return Object.fromEntries(
-    Object.entries(process.env).filter(
-      ([key]) =>
+    Object.entries(env).filter(
+      ([key, value]) =>
         keep.includes(key) ||
-        (!key.startsWith('E2E_') && key !== 'NODE_OPTIONS'),
+        (!key.startsWith('E2E_') &&
+          key !== 'NODE_OPTIONS' &&
+          !(key === 'NODE_ENV' && value === 'test')),
     ),
   ) as NodeJS.ProcessEnv
 }
