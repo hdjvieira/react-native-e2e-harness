@@ -7,11 +7,17 @@ import {
   devLink,
   hideKeyboard,
   byId,
+  inFront,
+  openLinkAsSystem,
+  openLinkCold,
+  pressHome,
   restartApp,
+  returnToApp,
   scrollTo,
   tap,
   tapLabel,
   text,
+  typeInto,
   waitFor,
   waitForText,
   waitGone,
@@ -31,7 +37,7 @@ describe('Home', () => {
   })
 
   it('greets by the name typed', async () => {
-    await $(byId('name-input')).setValue('Ada')
+    await typeInto('name-input', 'Ada')
     await hideKeyboard()
     expect(await text('greeting')).toBe('Hello, Ada')
     // and by what it shows, for an element with no testID
@@ -40,6 +46,31 @@ describe('Home', () => {
 
   it('shows the readout a test turns on', async () => {
     await deepLink(devLink('showStats=on')!)
+    expect(await text('stats-readout')).toBe('count=0')
+  })
+})
+
+describe('Outside the app', () => {
+  beforeEach(() => restartApp())
+
+  it('comes back from the home screen', async () => {
+    await pressHome()
+    expect(await inFront()).toBe(false)
+    await returnToApp()
+    expect(await inFront()).toBe(true)
+    await waitFor('home-screen')
+  })
+
+  it('gets a link the system routes itself', async () => {
+    // no app named: only this app claims the scheme, so the system picks it
+    await openLinkAsSystem(devLink('showStats=on')!)
+    expect(await text('stats-readout')).toBe('count=0')
+  })
+
+  it('starts on a link when it was closed', async () => {
+    await tap('counter-button')
+    await openLinkCold(devLink('showStats=on')!)
+    // a new start (the count is back at 0) that took the link
     expect(await text('stats-readout')).toBe('count=0')
   })
 })

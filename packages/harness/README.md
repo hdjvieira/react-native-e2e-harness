@@ -142,21 +142,26 @@ Built-in switches: `reload=<id>` (once-only), `logbox=off` (LogBox toasts take t
 
 The UI by testID, the same on both platforms:
 
-| Helper                                                    | What for                                                                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `restartApp({ cold })`                                    | Back to `home`, fresh: reload or cold start                                                                                                      |
-| `tap(id, { settle })`, `tapUntil(id, opens)`              | Tap; tap again until something opens (iOS drops taps during transitions)                                                                         |
-| `waitFor`, `waitGone`, `waitForAny`, `exists`             | Wait for testIDs                                                                                                                                 |
-| `text`, `label`, `onScreen`                               | Read what is shown                                                                                                                               |
-| `scrollTo(id, page, { below, slow })`, `swipe`, `drag`    | Scroll until the element is clear of the edges (a sticky header or a sheet's tabs: `below`; inside a sheet: `slow`, held drags that don't fling) |
-| `collectIds(endId)`                                       | Every testID down a long page in one pass, instead of a scrollTo per row                                                                         |
-| `byLabel`, `byText`, `tapLabel`, `tapText`, `waitForText` | For what has no testID (a third-party component, a system screen): by accessibility label or by the text shown                                   |
-| `$`, `$$`, `driver`, `expect`                             | WebdriverIO's own, re-exported: a spec imports from this package alone                                                                           |
-| `allMatching(regex)`, `matchingWithText`, `rowContaining` | Rows by testID pattern and text                                                                                                                  |
-| `openLink(link)`, `deepLink(url)`                         | Send a link, a path on `webBase` or a full URL                                                                                                   |
-| `hideKeyboard`, `acceptIosAlert`, `closeShareSheet`       | System UI                                                                                                                                        |
-| `freshInstall(id)`                                        | Android: wipe the app's data and open it                                                                                                         |
-| `markFresh()`                                             | Your sign-in helper left the app fresh: skip the next restart                                                                                    |
+| Helper                                                       | What for                                                                                                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `restartApp({ cold })`                                       | Back to `home`, fresh: reload or cold start                                                                                                      |
+| `tap(id, { settle })`, `tapUntil(id, opens)`                 | Tap; tap again until something opens (iOS drops taps during transitions)                                                                         |
+| `waitFor`, `waitGone`, `waitForAny`, `exists`                | Wait for testIDs                                                                                                                                 |
+| `text`, `label`, `onScreen`                                  | Read what is shown                                                                                                                               |
+| `scrollTo(id, page, { below, slow })`, `swipe`, `drag`       | Scroll until the element is clear of the edges (a sticky header or a sheet's tabs: `below`; inside a sheet: `slow`, held drags that don't fling) |
+| `collectIds(endId)`                                          | Every testID down a long page in one pass, instead of a scrollTo per row                                                                         |
+| `byLabel`, `byText`, `tapLabel`, `tapText`, `waitForText`    | For what has no testID (a third-party component, a system screen): by accessibility label or by the text shown                                   |
+| `$`, `$$`, `driver`, `expect`                                | WebdriverIO's own, re-exported: a spec imports from this package alone                                                                           |
+| `allMatching(regex)`, `matchingWithText`, `rowContaining`    | Rows by testID pattern and text                                                                                                                  |
+| `openLink(link)`, `deepLink(url)`                            | Send a link, a path on `webBase` or a full URL                                                                                                   |
+| `hideKeyboard`, `acceptIosAlert`, `closeShareSheet`          | System UI                                                                                                                                        |
+| `typeInto(id, text)`, `declineSavePassword()`                | Type into a field (iOS loses keys sent while the keyboard comes up: typed again), and refuse iOS's "Save Password?" after a sign-in              |
+| `pressHome()`, `appInFront()`, `returnToApp()`               | Leave the app; which app is on screen; close the other app a test opened (the browser, a share target) and come back                             |
+| `answerIosAlert(button)`, `iosAlertButtons()`                | A system prompt answered by a button of your choice ("Open", "Continue", "Cancel"), where `acceptIosAlert` would pick for you                    |
+| `waitForWebSignIn()`, `closeWebSignIn()`, `leaveWebSignIn()` | A sign-in on the web (OAuth, a company's page): the browser on Android, the prompt and the sheet over the app on iOS                             |
+| `openLinkAsSystem(url)`, `openLinkCold(link)`                | A link with no app named (the system decides: proves an App Link or universal link is verified), and a link that starts the closed app           |
+| `freshInstall(id)`                                           | Android: wipe the app's data and open it                                                                                                         |
+| `markFresh()`                                                | Your sign-in helper left the app fresh: skip the next restart                                                                                    |
 
 And around the tests:
 
