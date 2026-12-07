@@ -24,6 +24,7 @@ export { measure, record as recordTiming } from './timing.js'
 export { envValue, optionalEnv } from './env.js'
 export { tagsIn, type PlannedTest } from './plan.js'
 export * from './ui.js'
+export * from './system.js'
 export {
   freshInstall,
   markFresh,

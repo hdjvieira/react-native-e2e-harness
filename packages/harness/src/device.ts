@@ -181,6 +181,43 @@ export function setStylusHandwritingOff(serial: string) {
 }
 
 /**
+ * The package in `cmd package resolve-activity --brief`'s answer (its last
+ * line, `package/activity`), or undefined when Android names no single app:
+ * its own chooser stands in for one.
+ */
+export function resolvedPackage(out: string) {
+  const [pkg, activity] = (out.trim().split(/\r?\n/).pop() ?? '').split('/')
+  // anything else on that line is a message ("No activity found")
+  if (!activity || !/^[\w.]+$/.test(pkg)) return undefined
+  return pkg !== 'android' && !pkg.includes('resolver') ? pkg : undefined
+}
+
+/** an argument the device's own shell reads as one word, whatever is in it */
+export const shellQuoted = (text: string) => `'${text.replace(/'/g, `'\\''`)}'`
+
+/**
+ * Opens a link with no app named, as a tap on it in another app would:
+ * Android decides who gets it (the app for a verified App Link, else the
+ * browser or a chooser).
+ */
+export function androidOpenLink(serial: string, url: string) {
+  // the device's shell reads the link again: quoted, an `&` stays in it
+  adb(
+    [
+      'shell',
+      'am',
+      'start',
+      '-W',
+      '-a',
+      'android.intent.action.VIEW',
+      '-d',
+      shellQuoted(url),
+    ],
+    serial,
+  )
+}
+
+/**
  * The package that opens an ordinary https link nobody claims, or undefined
  * when there is no default and Android would show a chooser.
  */
@@ -199,8 +236,28 @@ export function defaultBrowser(serial: string) {
     ],
     serial,
   )
-  const pkg = (out.split(/\r?\n/).pop() ?? '').split('/')[0]
-  return pkg && pkg !== 'android' && !pkg.includes('resolver') ? pkg : undefined
+  return resolvedPackage(out)
+}
+
+/**
+ * The home screen's own app (the launcher), which nothing should close.
+ */
+export function androidHomeApp(serial: string) {
+  const out = adb(
+    [
+      'shell',
+      'cmd',
+      'package',
+      'resolve-activity',
+      '--brief',
+      '-a',
+      'android.intent.action.MAIN',
+      '-c',
+      'android.intent.category.HOME',
+    ],
+    serial,
+  )
+  return resolvedPackage(out)
 }
 
 /**
