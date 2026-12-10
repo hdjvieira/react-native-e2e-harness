@@ -18,6 +18,6 @@
     "verify": "prettier --check . && yarn build && yarn typecheck && yarn test"
   },
   "devDependencies": {
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   }
 }
