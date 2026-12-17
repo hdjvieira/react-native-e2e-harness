@@ -68,7 +68,7 @@
     "@wdio/spec-reporter": "^9.33.1",
     "expect-webdriverio": "^7.0.1",
     "mocha": "^10.8.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "webdriverio": "^9.33.1"
   },
   "peerDependencies": {
