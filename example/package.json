@@ -14,22 +14,22 @@
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p e2e"
   },
   "dependencies": {
-    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-async-storage/async-storage": "2.2.1",
     "react": "19.3.1",
-    "react-native": "0.88.1"
+    "react-native": "0.89.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.16",
-    "@babel/preset-env": "^7.25.3",
-    "@babel/runtime": "^7.29.16",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/runtime": "^7.29.20",
     "@react-native-community/cli": "20.2.0",
     "@react-native-community/cli-platform-android": "20.2.0",
     "@react-native-community/cli-platform-ios": "20.2.0",
-    "@react-native/babel-preset": "0.88.1",
-    "@react-native/metro-config": "0.88.1",
-    "@react-native/typescript-config": "0.88.1",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
     "@types/node": "20.19.43",
-    "@types/react": "^19.2.0",
+    "@types/react": "^19.3.4",
     "react-native-e2e-harness": "workspace:*",
     "typescript": "^5.8.3"
   },
